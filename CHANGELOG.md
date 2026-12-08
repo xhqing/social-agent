@@ -1,5 +1,14 @@
 # CHANGELOG
 
+### 新增（`xueqiu-draft` skill：Markdown → 雪球草稿箱，2026-12-08）
+
+- **为什么做**：雪球是本矩阵的专业信誉阵地，一篇双版里的专业版要往这里发；但雪球没有官方开放 API，创作平台（`mp.xueqiu.com`）的草稿只能靠网页编辑器手动存，每篇稿子都要人肉复制粘贴排版。调研确认创作平台有内部草稿接口后，把整条「Markdown → 雪球草稿」做成一条命令。
+- **做了什么**：新增 `.pi/skills/xueqiu-draft/`——① `SKILL.md`：触发场景、首次登录、`push / show / delete / whoami` 四个命令的用法、Markdown 被改写成什么样、报错对照表、合规提醒（导流 / AI 标注 / 金融内容）；② `scripts/xq.py`（444 行）：`login`（Playwright 借系统 Chrome 扫码登录、保存会话）、`whoami`、`push`（front matter 解析 → Markdown 转雪球 HTML → 图片上传图床 → `POST /xq/statuses/draft/save.json`）、`show`、`delete`，另有 `--dry-run` 只转格式不联网；③ `references/api.md`：接口清单与参数、认证方式、正文标签对照、以及「这些接口怎么确认存在的」探测记录（JS bundle 提取 + 未登录探测对照 + 三个独立开源实现交叉核对）。
+- **关键接口**：保存草稿 `POST https://mp.xueqiu.com/xq/statuses/draft/save.json`（form-urlencoded：text / title / cover_pic / flags / original_event / status_id / legal_user_visible / is_private，返回 `{id}`），图片 `POST /xq/photo/upload.json`，草稿打开地址 `https://mp.xueqiu.com/write/draft/<id>`。
+- **边界**：只写草稿、不调发布接口（`/xq/statuses/update.json`）。理由是雪球对自动化发布的风控明显更严（处罚含禁言、关号、禁止重新注册），而草稿只有本人可见、人工核对后再发风险最低；发布时还要勾 AI 生成内容声明，这个判断该由人来。会话文件存 `~/.dev/private/social-agent/xueqiu-draft/session.json`（不进 git）。
+- **配套**：`AGENTS.md`「你的工具」节加一条 skill 说明；`social-media` skill 的雪球参考文件未改（那份管平台规则，本 skill 管落地执行）。本项目本体维护类改动不驱动版本与发版，`VERSION` 与公告维持 v1.7.0。
+- **未做**：`login` 需要作者本人在弹出的 Chrome 里扫码，脚本没法代劳；`show` / `delete` 两个接口的参数来自社区实现，首次使用以实际返回为准（`push` 主链路已按实测与三份实现核对）。
+
 ### 变更（AGENTS.md 的角色口径改成 agentLeader / subLeader / Worker 三级，2026-11-25）
 
 - **为什么改**：用户 2026-11-25 把全团队会话角色从「Agent 项目 = Leader / 子项目 = Worker」两分改成三级（agentLeader / subLeader / Worker），判据变成「项目类型 + 当前分支」；全局 `~/.pi/agent/AGENTS.md`「会话间协作」节与 `~/.pi/agent/docs/agents-registry.md` 第 5 条已改，本项目 AGENTS.md 还留着旧口径，会把 blog 主工作区的会话误判成 Worker（它实际上要能建 worktree、派单、合并 blog 的 PR）。
