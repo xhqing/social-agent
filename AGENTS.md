@@ -251,6 +251,8 @@ grep -nE "先把.{1,12}说清楚|这是.{1,20}不是|不是.{1,25}是|而是" <�
 
 **发布红线（2026-11-13 用户立）**：没有用户当轮明确同意，不能往博客发布任何文章；未完成的文章不发。`docs/articles/` 里的文章只是稿件，落盘不等于发布；触发同步 workflow 前必须取得用户同意。2026-11-11 的旧口径「发布不分写完没写完」已作废，当日同步过去的 6 篇文章与配图已于 2026-11-13 全部撤下。
 
+**发布验收必须验交互（2026-12-09 立）**：上线只算一半，必须逐项验——① 侧边栏与首页目录里这一篇点进去能到正文；② 正文的文献上标点了能跳到对应参考文献；③ 直取正文 HTTP 200。判「链接能不能点」不看状态码：用无头浏览器打开线上地址读 DOM，`<a href>` 与目标 `id` 对得上才算过（2026-12-09 就是只验了 200 与正文存在，把「文件名带空格导致侧边栏退化成文字、上标点了不跳」放上了线）。链接目标必须「链接安全」——文件名不含空格、ASCII 括号、`%` 等会断解析的字符，由 blog 的 `deploy.link_problems()`（生成时非零退出）与 `scripts/validate.py`（CI）强制；文献锚点由 `deploy.fix_ref_anchors()` 统一改写成 `<h3 id="ref-N">`，id 不依赖标题文字。
+
 **对 Gatsby 的直接含义**：`docs/articles/` 是稿件区，不是公开发布源。要写不能公开的东西，放 `docs/articles/ai-trading/`（已 gitignore）或 `~/.dev/private/`，**不要放 `docs/articles/*.md`**。
 
 **blog 的发版归本项目**：改动含 `feat` / `fix` 且版本已就绪时走 `/release`（打 `vX.Y.Z` tag + GitHub Release，notes 取 `CHANGELOG` 对应条目）；日常文章同步的 `sync:` 提交不触发发版（2026-10-13 门禁）。**教训（2026-11-11）**：这轮走的是「裸 `git commit` + PR 合并」，绕过了 commit skill 第 10 步的自动发版衔接，于是 VERSION 已 bump 到 1.1.0、Release 却没发，靠 `settle-repo-check` 事后兜底才被发现（用户自己补发的）。所以：**合并含 feat / fix 的 PR 后，主动跑一次发版检查**（`gh release view v$(cat VERSION) -R <repo>`），别等提醒。
