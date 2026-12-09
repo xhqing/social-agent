@@ -1,5 +1,11 @@
 # CHANGELOG
 
+### 新增（`docs/articles/sharpe-tstat-1.md`：《夏普比率与 t 检验 t 值的关系（一）》，2026-12-09）
+
+- **为什么做**：quant-agent 的统计科普稿要上博客「藏经阁」，博客的同步源就是本仓库的 `docs/articles/`；稿子得先在这里合进 main，博客那边的同步脚本才拉得到。
+- **做了什么**：把 `quant-agent/docs/sharpe-tstat-1.md` 原样搬进 `docs/articles/sharpe-tstat-1.md`——91 行，sha256 与源文件一致，正文一字未改（`<sup>` 式文献引用、`\boxed` 与 `\operatorname` 等 LaTeX 都保持原样）。
+- **边界**：本项目只承接稿件，合并进 main 不代表上线——博客侧按 2026-11-13 发布的红线走人工触发（`workflow_dispatch` 填 `approved`），到那一步才算发布。
+
 ### 新增（`xueqiu-draft` skill：Markdown → 雪球草稿箱，2026-12-08）
 
 - **为什么做**：雪球是本矩阵的专业信誉阵地，一篇双版里的专业版要往这里发；但雪球没有官方开放 API，创作平台（`mp.xueqiu.com`）的草稿只能靠网页编辑器手动存，每篇稿子都要人肉复制粘贴排版。调研确认创作平台有内部草稿接口后，把整条「Markdown → 雪球草稿」做成一条命令。
