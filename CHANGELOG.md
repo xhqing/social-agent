@@ -1,5 +1,11 @@
 # CHANGELOG
 
+### 变更（重新同步 sharpe 稿的两处引用修正，2026-12-09）
+
+- **为什么改**：quant-agent 的 PR #105 修了引用编号与 Karlin 锚点（Goodwin 上标 `[3]` → `[2]`；锚点 `#3-karlin-rubin-1956` → `#3-karlin--rubin-1956`，因为 `&` 删掉后两侧空格各转一个连字符）。博客的稿源是本仓库这份副本，不同步就会继续发旧版。
+- **改了什么**：`docs/articles/sharpe-tstat-1.md` 按 quant-agent main 覆盖，`git diff` 只有那 2 行，sha256 `c8ec6adf…`，正文其它部分一字未动。
+- **回归风险**：无。只改一个上标数字与一个 URL 片段；博客侧重新同步后 3 个上标都能跳到对应参考文献。
+
 ### 新增（`docs/articles/sharpe-tstat-1.md`：《夏普比率与 t 检验 t 值的关系（一）》，2026-12-09）
 
 - **为什么做**：quant-agent 的统计科普稿要上博客「藏经阁」，博客的同步源就是本仓库的 `docs/articles/`；稿子得先在这里合进 main，博客那边的同步脚本才拉得到。
