@@ -235,7 +235,15 @@ def strip_leading_h1(md_text: str) -> tuple[str | None, str]:
 
 def upload_photo(s, data: bytes, filename: str) -> str:
     mime = mimetypes.guess_type(filename)[0] or "image/jpeg"
-    r = s.post(URL_PHOTO_UPLOAD, files={"file": (filename, data, mime)}, timeout=120)
+    try:
+        r = s.post(URL_PHOTO_UPLOAD, files={"file": (filename, data, mime)}, timeout=120)
+    except NotImplementedError:
+        # curl_cffi 0.13 起移除了 files=，改用 CurlMime 组 multipart
+        from curl_cffi import CurlMime
+
+        mp = CurlMime()
+        mp.addpart(name="file", content_type=mime, filename=filename, data=data)
+        r = s.post(URL_PHOTO_UPLOAD, multipart=mp, timeout=120)
     try:
         res = r.json()
     except Exception:
@@ -278,7 +286,12 @@ def replace_images(s, html: str, base_dir: Path, log) -> str:
         if src.startswith(("http://", "https://")):
             data, name = fetch_remote(src)
         else:
-            local = (base_dir / src.lstrip("./")).resolve()
+            # 只剥 Markdown 惯用的 "./" 前缀；../ 与绝对路径要按路径语义原样解析
+            raw = src[2:] if src.startswith("./") else src
+            local = Path(raw)
+            if not local.is_absolute():
+                local = base_dir / local
+            local = local.resolve()
             if not local.is_file():
                 die(f"找不到正文图片：{src}（相对路径按 {base_dir} 解析）")
             data, name = local.read_bytes(), local.name
@@ -373,7 +386,7 @@ def cmd_push(args) -> int:
         "title": title,
         "private": private,
         "chars": len(re.sub(r"<[^>]+>", "", html)),
-        "draft_url": f"{MP}/write/draft/{draft_id}",
+        "draft_url": f"{MP}/writeV2/draft/{draft_id}",
         "account": who,
     }
     if args.json:
@@ -388,8 +401,12 @@ def cmd_push(args) -> int:
 def cmd_show(args) -> int:
     s = make_client(load_state())
     check_login(s)
-    r = s.post(URL_DRAFT_SHOW, data={"id": args.id}, timeout=30)
-    print(json.dumps(r.json(), ensure_ascii=False, indent=2))
+    # 实测是 GET（POST 返回 405 Method Not Allowed）；正文在 text 与 parsed_text 两个字段里
+    r = s.get(URL_DRAFT_SHOW, params={"id": args.id}, timeout=30)
+    try:
+        print(json.dumps(r.json(), ensure_ascii=False, indent=2))
+    except Exception:
+        die(f"读取草稿返回的不是 JSON（HTTP {r.status_code}）：{r.text[:300]}")
     return 0
 
 
