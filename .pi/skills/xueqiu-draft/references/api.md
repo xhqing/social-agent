@@ -52,7 +52,7 @@ Content-Type: application/x-www-form-urlencoded
 | `legal_user_visible` | `false` | 固定值 |
 | `is_private` | `true` / `false` | 分享范围 |
 
-成功返回 `{"id": <草稿ID>}`，草稿打开地址为 `https://mp.xueqiu.com/write/draft/<id>`。失败返回 `{"error_description": "...", "error_code": "400016"}`，400016 表示未登录或会话失效。
+成功返回 `{"id": <草稿ID>}`，草稿打开地址为 `https://mp.xueqiu.com/writeV2/draft/<id>`（`/write/draft/<id>` 会 302 到这里）。失败返回 `{"error_description": "...", "error_code": "400016"}`，400016 表示未登录或会话失效。
 
 ### 3.2 图片上传
 
@@ -66,10 +66,10 @@ Content-Type: multipart/form-data  字段名 file
 ### 3.3 读取草稿
 
 ```
-POST https://mp.xueqiu.com/xq/statuses/draft/show.json   参数 id
+GET https://mp.xueqiu.com/xq/statuses/draft/show.json?id=<草稿ID>
 ```
 
-返回草稿的标题、正文、封面等字段。具体字段结构随版本变化，脚本按原样打印。
+POST 到同一路径返回 405 Method Not Allowed，必须用 GET。返回草稿的 `title`、`text`、`parsed_text`、`cover_pic` 等字段；正文里图片在 `text` 与 `parsed_text` 两个字段中位置一致（2026-12-11 实测）。
 
 ### 3.4 删除草稿
 
@@ -83,7 +83,9 @@ POST https://mp.xueqiu.com/xq/statuses/draft/delete.json  参数 id
 POST https://mp.xueqiu.com/xq/statuses/update.json
 ```
 
-返回 `id`、`user_id`、`title`、`text`、`is_private`。发布比存草稿多一层风控（文本检查 `POST /xq/statuses/text_check.json`、敏感词、频率限制），自动化风险明显更高。
+参数（2026-12-11 从网页端发布请求实测）：`title`、`status`（正文 HTML）、`show_cover_pic`、`original`、`original_event_active`、`legal_user_visible`、`is_private`、`legal_user_state`、`ai_disclose`、`draft_id`、`allow_reward`、`session_token`。返回 `id`、`user_id`、`title`、`text`、`is_private`。
+
+网页端提交的 `status` 里，图片位置与草稿一致（`<p><img class="ke_img" ...></p>` 夹在文字段落之间）。**但手机 App 发布会把图片全部收到文末**，那篇出现图片堆积的文章 `source` 就是 `Android`（详见 SKILL.md 的"发布必须在网页端"节）。
 
 ### 3.6 创作平台里其它已知路径
 
@@ -109,6 +111,8 @@ POST https://mp.xueqiu.com/xq/statuses/update.json
 | `blockquote` | 引用，同上 |
 
 `ul` / `ol` / `li` 会破坏正文行距，脚本把它们拆成段落。`hr` 直接删掉。
+
+图片用 `<p><img class="ke_img" src="..."></p>` 独占一段提交，位置在草稿、网页编辑器、网页端发布三个环节都能保留；图片统一排到文末只发生在手机 App 发布时。
 
 ## 五、这些接口是怎么确认存在的
 
