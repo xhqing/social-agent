@@ -1,8 +1,8 @@
-# 写作样本与句子习惯（来源：藏经阁博客）
+# 写作样本与句子习惯（来源：碳基長官の藏经阁）
 
 > **这份文件解决什么问题**：AI 写中文时容易写出「报告腔」，用词大、句子空、没有具体的人。通用规则只能治表面（去 AI 味、查病句），治不了「不像本人写的」。这份文件收的是用户自己文字的实测特征，写稿前对照。
 >
-> **来源**：https://carboncmdr.github.io/blog/（藏经阁），内容仓库 `carboncmdr/blog` 的 `docs/post/` 目录，Markdown 原文。
+> **来源**：https://carboncmdr.github.io/blog/（碳基長官の藏经阁），内容仓库 `carboncmdr/blog` 的 `docs/post/` 目录，Markdown 原文。
 >
 > **更新方式**：`python3 scripts/blog-sync.py`（自动拉最新文章、重算统计、更新本文下方统计段）；只想知道有没有新文章：加 `--check`。
 >
