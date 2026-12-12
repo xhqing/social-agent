@@ -65,7 +65,7 @@ Born from the group's founding announcement (authored by the owner, 2026):
 - AI is the largest slice, not the whole thing — experience in software development, ad buying, or discretionary trading that owes nothing to AI is just as welcome.
 - Trading talk stays on methods and tools: no stock picks, no entry and exit calls, no copy-trading pitches.
 - Keep it mostly to those lanes. Off-topic volume crowds out the substance, and everyone's feed gets thinner for it.
-- The owner's whole AI-agent team is open-sourced at [github.com/xhqing](https://github.com/xhqing/) — group members are welcome to look around anytime.
+- The owner's whole AI-agent team is open-sourced at [github.com/carboncmdr](https://github.com/carboncmdr/) — group members are welcome to look around anytime.
 
 ---
 
@@ -84,4 +84,4 @@ Gatsby reports **directly to the owner**, outside all three squads — the matri
 
 Copyright (c) 2026 xhqing and contributors. Licensed under the [MIT License](LICENSE.md).
 
-**Attribution:** If you derive from or redistribute this project, please retain the copyright notice and license file, and credit the source: [social-agent](https://github.com/xhqing/social-agent).
+**Attribution:** If you derive from or redistribute this project, please retain the copyright notice and license file, and credit the source: [social-agent](https://github.com/carboncmdr/social-agent).

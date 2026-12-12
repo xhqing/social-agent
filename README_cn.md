@@ -65,7 +65,7 @@ social-agent 负责运营社媒账号矩阵——以微信群聊「碳基长官�
 - AI 是其中占比很大的一块，但不是全部——软件开发、广告投放、主观交易这些不依赖 AI 的经验同样欢迎。
 - 交易类内容只聊方法与工具：不荐股、不给买卖点、不做跟单引导。
 - 请尽量围绕这几类发言：跑题的内容多了，干货会被冲掉，大家看到的内容信息密度就降低。
-- 整套 AI 智能体团队全部开源在 [github.com/xhqing](https://github.com/xhqing/)，欢迎群友随时参观。
+- 整套 AI 智能体团队全部开源在 [github.com/carboncmdr](https://github.com/carboncmdr/)，欢迎群友随时参观。
 
 ---
 
@@ -84,4 +84,4 @@ Gatsby **直属用户**，在团队三个小组之外——社媒矩阵是用户
 
 版权所有 (c) 2026 xhqing and contributors，基于 [MIT License](LICENSE.md) 授权。
 
-**署名要求**：如你基于本项目衍生或再分发，请保留版权声明与许可文件，并注明来源：[social-agent](https://github.com/xhqing/social-agent)。
+**署名要求**：如你基于本项目衍生或再分发，请保留版权声明与许可文件，并注明来源：[social-agent](https://github.com/carboncmdr/social-agent)。

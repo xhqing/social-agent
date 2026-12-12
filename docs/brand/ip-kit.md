@@ -111,7 +111,7 @@
 | **小红书** | `只讲真做过的 AI 用法：各行各业怎么用、用出什么效果、踩过哪些坑。新模型新工具第一时间分享，重点是把它用起来。` | 56 | **严禁**任何导流（简介、背景图、小红书号都在巡查范围） | **严禁**任何导流（简介、背景图、小红书号都在巡查范围） |
 | **抖音** | `只讲真做过的 AI 用法：怎么用、用出什么效果、踩过哪些坑。每周一个行业案例，新模型新工具第一时间分享。` | 52 | 不放联系方式、不写「包变现」 |
 | **视频号** | 同抖音版 | 52 | 微信生态内可放公众号名，但简介里不放二维码 |
-| **公众号** | `只讲真做过的 AI 用法——各行各业怎么用、用出什么效果、踩过哪些坑。新的模型和工具第一时间分享，重点是把它用起来。团队项目开源在 GitHub（xhqing）。` | 81 | 简介上限 120 字左右，留余量 |
+| **公众号** | `只讲真做过的 AI 用法——各行各业怎么用、用出什么效果、踩过哪些坑。新的模型和工具第一时间分享，重点是把它用起来。团队项目开源在 GitHub（carboncmdr）。` | 81 | 简介上限 120 字左右，留余量 |
 | **B站** | 同抖音版 | 52 | 个人签名上限较紧，超了就删「每周一个行业案例」这半句 |
 
 **超短版（任何平台兜底，17 字）**：`只讲真做过的 AI 用法、效果和坑`
@@ -130,8 +130,8 @@
 
 | 平台 | 文案 | 字数 | 注意 |
 |---|---|---|---|
-| **X（Twitter）** | `Hands-on AI, documented. How people actually use AI at work — what works, what it delivers, where it breaks. Agent team: github.com/xhqing` | 138 | bio 上限 160 字符，留出余量 |
-| **YouTube 频道说明** | `Hands-on AI, documented: how people in different industries actually use AI — what works, what it delivers, where it breaks. New models and tools covered as they land, with the focus on putting them to work. My agent team is open source: github.com/xhqing` | 255 | 上限 1000 字符；可再加 3-5 行节目说明与更新节奏 |
+| **X（Twitter）** | `Hands-on AI, documented. How people actually use AI at work — what works, what it delivers, where it breaks. Agent team: github.com/carboncmdr` | 138 | bio 上限 160 字符，留出余量 |
+| **YouTube 频道说明** | `Hands-on AI, documented: how people in different industries actually use AI — what works, what it delivers, where it breaks. New models and tools covered as they land, with the focus on putting them to work. My agent team is open source: github.com/carboncmdr` | 255 | 上限 1000 字符；可再加 3-5 行节目说明与更新节奏 |
 | **GitHub bio** | `Hands-on AI in the real world. Open-sourcing my agent team: social ops, growth, research.` | 89 | 上限 160 字符；Profile README 可展开更多 |
 
 ## 六、横幅 / 主页背景
@@ -170,7 +170,7 @@
 - [ ] Instagram / Threads / Facebook：繁体名 **南風AI** + 繁体 bio + 头像
 - [ ] X：英文名 **Nanfeng AI** + 英文 bio + 头像
 - [ ] YouTube：频道名 **Nanfeng AI** + 说明 + 头像 + 横幅
-- [ ] GitHub：Profile 名 + bio（`xhqing` 账号）
+- [ ] GitHub：Profile 名 + bio（`carboncmdr` 账号）
 
 ## 九、待确认项（定了才定稿）
 

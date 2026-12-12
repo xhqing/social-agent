@@ -53,7 +53,7 @@
 **各平台命名口径**：
 
 - **国内平台与海外社媒一律“碳基长官”**：微信公众号、视频号、小红书、抖音、B 站，以及 YouTube / X / Instagram / Threads / Facebook——海外平台受众是海外华人，中文名看得懂，**不必音译**；
-- **GitHub 用 `xhqing`（handle 固定不改）、LinkedIn 待定暂缓**（两者均为技术 / 专业英文语境，具体待用户后续定）；
+- **GitHub 用 `carboncmdr`（2026-12-11 从 `xhqing` 改名；旧地址 301 重定向到新名）、LinkedIn 待定暂缓**（两者均为技术 / 专业英文语境，具体待用户后续定）；
 - **微信个人号昵称同步用“碳基长官”**（不加“@”后缀）。代价是群友可能一时分不清是本人还是官号——群里发言、私聊用第一人称即可，必要时在群公告里说明群主本人；
 - **执行状态（2026-11-16）**：**视频号、小红书已在用“碳基长官”**；其余平台待改（公众号 2026 年的改名次数已用尽、须等 2027-01-01 后）。过渡期在简介里写“公众号：现阶段名称（即将更名为碳基长官）”把新增读者接住（已登记 TODO T20）。
 
@@ -103,7 +103,7 @@
 - 管理基调（2026-11-22 简化）：不谈违法违规与政治敏感话题。
 - 群规在后续运营中不断完善，不一次性定死（现行公告里只有一条：“暂不设限”）。
 - 运营理念和方法由你（Gatsby）主导，用户为辅助、引导和执行角色。
-- 团队窗口：用户的智能体团队所有成员公开在 github.com/xhqing/，欢迎群友随时参观。
+- 团队窗口：用户的智能体团队所有成员公开在 github.com/carboncmdr/，欢迎群友随时参观。
 
 **公告 v1.7.0 起不再包含【运营理念】与【运营团队】两节**（2026-11-22 用户手改公告时删除）：三层治理与承诺层不再对群友公开告知，**方案文档 `docs/community/commitment-layer.md` 保留为历史资料**，但不再引用；公告里只剩【群规修订程序】一条程序性承诺（公示期由 7 天改为 **1 天**）。要恢复对外宣传三层治理，属于重新立规，需用户明确同意。
 
@@ -212,7 +212,7 @@ grep -nE "先把.{1,12}说清楚|这是.{1,20}不是|不是.{1,25}是|而是" <�
 - **项目专属 skill**（`.pi/skills/`，只在本项目生效）：`chinese-grammar-proofreader`——**中文病句辨析与修改**（2026-11-04 装，来源 `orange4664/chinese-grammar-proofreader`，MIT）。按现代汉语句法 / 语义 / 逻辑 / 标点规范逐句查六大类病句（语序不当、搭配不当、成分残缺或赘余、结构混乱、表意不明、不合逻辑）+ 13 个高频项（句式杂糅、指代不明、歧义、关联词错误、两面对一面、否定失当、数量与范围、标点），做最小修改、不做润色。特点是**强制逐句通读**——不许扫一眼挑几句别扭的改掉、剩下的当没问题；并明确“文学性重复、正常省略、口语不按考试作文判”；`通过……使……`、`是否 / 能否` 这类结构先抽主干再判断，不是见到就报错。**用法边界**：它管病句、不管文风，翻译腔与套话走 `lieflat-less-ai-tone`。
 - **项目专属 skill**（`.pi/skills/`，只在本项目生效）：`chinese-format-lint`——**中文 Markdown 确定性排版检查**（2026-11-04 装，脚本取自 `fwqaaq/chinese-tech-writing`，MIT）。13 条规则：中英空格、省略号、全角数字、全角括号内侧空格、连用感叹号、省略号与“等”重复、千分位逗号、标题层级 / 跳级 / 孤立标题 / 带句号 / 重名、句长（默认 40）、文件名规范；其中 5 条机械项支持 `--fix`。跑法：`node .pi/skills/chinese-format-lint/scripts/lint.mjs --no-color <文件>`，零依赖、无需安装。**用法边界**：查排版不查语法；句长与孤立标题属写作建议，别为了过 lint 硬改。
 - **检查线的顺序**（2026-11-04 立；2026-11-07 加入 qu-ai-wei）：**文风检测（`lieflat-less-ai-tone`）→ 文风改写（`qu-ai-wei`）→ 语法（`chinese-grammar-proofreader`）→ 排版（`chinese-format-lint`）**。反过来做是白干：文风改写会引入新病句，排版改完还会被后面的改动推翻。公众号长文别等到改的时候才补风格，起稿阶段直接按 `wechat-writing-style` 写。
-- **项目脚本**：`scripts/blog-sync.py`——同步用户博客（`xhqing/blog` 的 `docs/post/`）并统计文字习惯，更新 `docs/brand/writing-samples.md`。博客更新后跑一次，新写的中文文章会自动计入统计（中文与英文分开算，英文不计入中文标点与句长）。
+- **项目脚本**：`scripts/blog-sync.py`——同步用户博客（`carboncmdr/blog` 的 `docs/post/`）并统计文字习惯，更新 `docs/brand/writing-samples.md`。博客更新后跑一次，新写的中文文章会自动计入统计（中文与英文分开算，英文不计入中文标点与句长）。
 - 通用能力：写文案、做表格、整理信息、排话题日历、运营数据复盘。
 - **去 AI 味 skill 的触发方式（通用）**：平时靠我按需求自己判断加载（只把一句话简介放在上下文里，真要用时才读完整规则）——但这一步**不保证每次都想得到**（pi 官方文档自己也写了“模型不一定每次都这么做”）。想强制，两种：敲 `/skill:lieflat-less-ai-tone`、`/skill:qu-ai-wei` 或 `/skill:humanizer`；或者直接说一句话，比如“这篇过一遍去 AI 味”“看看这段有没有 AI 腔”。前一种最稳，因为不靠我临场判断。
 
@@ -243,7 +243,7 @@ grep -nE "先把.{1,12}说清楚|这是.{1,20}不是|不是.{1,25}是|而是" <�
 
 | 子项目 | 仓库 | 说明 |
 |---|---|---|
-| **blog（藏经阁）** | `github.com/xhqing/blog`，本地 `~/Developer/blog` | 个人博客，docsify 站点，线上 <https://xhqing.github.io/blog>（GitHub Pages 从 `main` 分支的 `docs/` 目录直接发布）。**2026-11-11 由 Kit（assistant-agent）移交本项目**。当日“不论写完没写完都发布”的要求已于 2026-11-13 作废，现行发布规则见下方发布红线。 |
+| **blog（藏经阁）** | `github.com/carboncmdr/blog`，本地 `~/Developer/blog` | 个人博客，docsify 站点，线上 <https://carboncmdr.github.io/blog>（GitHub Pages 从 `main` 分支的 `docs/` 目录直接发布）。**2026-11-11 由 Kit（assistant-agent）移交本项目**。当日“不论写完没写完都发布”的要求已于 2026-11-13 作废，现行发布规则见下方发布红线。 |
 
 **blog 的内容双通道（2026-11-13 修订）**：
 
@@ -254,10 +254,10 @@ grep -nE "先把.{1,12}说清楚|这是.{1,20}不是|不是.{1,25}是|而是" <�
 
 **发布验收必须验交互（2026-12-09 立）**：上线只算一半，必须逐项验——① 侧边栏与首页目录里这一篇点进去能到正文；② 正文的文献上标点了能跳到对应参考文献；③ 直取正文 HTTP 200。判「链接能不能点」不看状态码：用无头浏览器打开线上地址读 DOM，`<a href>` 与目标 `id` 对得上才算过（2026-12-09 就是只验了 200 与正文存在，把「文件名带空格导致侧边栏退化成文字、上标点了不跳」放上了线）。链接目标必须「链接安全」——文件名不含空格、ASCII 括号、`%` 等会断解析的字符，由 blog 的 `deploy.link_problems()`（生成时非零退出）与 `scripts/validate.py`（CI）强制；文献锚点由 `deploy.fix_ref_anchors()` 统一改写成 `<h3 id="ref-N">`，id 不依赖标题文字。
 
-**对外分享一律用短链（2026-12-10 立）**：博客给文章生成短链页 `https://xhqing.github.io/blog/go/<slug>/`（48 个字符），发帖、写摘要、群里分享都用它，不贴 210 个字符的 hash 长地址。slug 在 blog 的 `scripts/sync_articles.py` 的 `SHORT` 表登记、生成逻辑在 `blog/deploy.py`，细则见 `~/Developer/blog/AGENTS.md`。现有短链：夏普稿（一）为 `/go/sharpe-tstat-1/`。
+**对外分享一律用短链（2026-12-10 立）**：博客给文章生成短链页 `https://carboncmdr.github.io/blog/go/<slug>/`（48 个字符），发帖、写摘要、群里分享都用它，不贴 210 个字符的 hash 长地址。slug 在 blog 的 `scripts/sync_articles.py` 的 `SHORT` 表登记、生成逻辑在 `blog/deploy.py`，细则见 `~/Developer/blog/AGENTS.md`。现有短链：夏普稿（一）为 `/go/sharpe-tstat-1/`。
 
 **对 Gatsby 的直接含义**：`docs/articles/` 是稿件区，不是公开发布源。要写不能公开的东西，放 `docs/articles/ai-trading/`（已 gitignore）或 `~/.dev/private/`，**不要放 `docs/articles/*.md`**。
 
 **blog 的发版归本项目**：改动含 `feat` / `fix` 且版本已就绪时走 `/release`（打 `vX.Y.Z` tag + GitHub Release，notes 取 `CHANGELOG` 对应条目）；日常文章同步的 `sync:` 提交不触发发版（2026-10-13 门禁）。**教训（2026-11-11）**：这轮走的是「裸 `git commit` + PR 合并」，绕过了 commit skill 第 10 步的自动发版衔接，于是 VERSION 已 bump 到 1.1.0、Release 却没发，靠 `settle-repo-check` 事后兜底才被发现（用户自己补发的）。所以：**合并含 feat / fix 的 PR 后，主动跑一次发版检查**（`gh release view v$(cat VERSION) -R <repo>`），别等提醒。
 
-原子项目 `xhs-mentor-scam` 已于 2026-11-02 移出团队名册——该仓含第三方个人信息（合同、私信截图、真实姓名、举报材料），按用户 2026-11-02 立的“团队项目一律 public、私有仓库不得入队”规则不能留在团队，作为用户个人私有项目保留（本地 `~/Developer/xhs-mentor-scam`、GitHub 私有远程 `xhqing/xhs-mentor-scam`、`autosave.sh` 自动备份均照旧）；仓库内的智能体专属文件（`AGENTS.md` 软链、`.pi/settings.json`）同日清理，按 2026-10-30 规则非 Agent 项目不得保留。要恢复为团队项目，须先把敏感材料拆分 / 脱敏并转为 public。
+原子项目 `xhs-mentor-scam` 已于 2026-11-02 移出团队名册——该仓含第三方个人信息（合同、私信截图、真实姓名、举报材料），按用户 2026-11-02 立的“团队项目一律 public、私有仓库不得入队”规则不能留在团队，作为用户个人私有项目保留（本地 `~/Developer/xhs-mentor-scam`、GitHub 私有远程 `carboncmdr/xhs-mentor-scam`、`autosave.sh` 自动备份均照旧）；仓库内的智能体专属文件（`AGENTS.md` 软链、`.pi/settings.json`）同日清理，按 2026-10-30 规则非 Agent 项目不得保留。要恢复为团队项目，须先把敏感材料拆分 / 脱敏并转为 public。

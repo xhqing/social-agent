@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """同步个人博客（藏经阁）的文章，统计文字习惯，更新写作样本文件。
 
-博客地址：https://xhqing.github.io/blog/
-内容仓库：xhqing/blog 的 docs/post/ 目录（docsify 站点，文章是 Markdown）
+博客地址：https://carboncmdr.github.io/blog/
+内容仓库：carboncmdr/blog 的 docs/post/ 目录（docsify 站点，文章是 Markdown）
 
 用法：
     python3 scripts/blog-sync.py            同步 + 统计 + 更新 docs/brand/writing-samples.md
@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "tmp" / "blog-cache"
 STATE = CACHE / ".synced.json"
 REPORT = ROOT / "docs" / "brand" / "writing-samples.md"
-REPO = "https://github.com/xhqing/blog.git"
+REPO = "https://github.com/carboncmdr/blog.git"
 POST_DIR = "docs/post"
 
 BEGIN = "<!-- STATS:BEGIN 以下由 scripts/blog-sync.py 自动生成，勿手改 -->"
