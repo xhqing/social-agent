@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""同步个人博客（藏经阁）的文章，统计文字习惯，更新写作样本文件。
+"""同步个人博客（碳基長官の藏经阁）的文章，统计文字习惯，更新写作样本文件。
 
 博客地址：https://carboncmdr.github.io/blog/
 内容仓库：carboncmdr/blog 的 docs/post/ 目录（docsify 站点，文章是 Markdown）
